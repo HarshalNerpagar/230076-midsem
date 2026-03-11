@@ -1,0 +1,69 @@
+{
+  "student_metadata": {
+    "name": "Harshal Jitendre Nerpagar",
+    "roll_number": "230076",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "submission_date": "2026-03-12"
+  },
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-12",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 3.2",
+      "purpose": "Designing a failure mode connected to the paper's assumptions",
+      "prompt": "Design a failure mode for the URL classification method in Ma et al. KDD 2009 that is connected to Assumption 3 (distributional stationarity) from Task 1.2. How can I demonstrate this failure empirically?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Suggested training on one distribution and testing on a shifted distribution to simulate concept drift. I implemented this using two different random seeds for make_classification plus a feature mean shift.",
+      "student_verification": "This failure mode is supported by the paper's Table 4, which shows performance degradation when training and test data are from different time periods.",
+      "code_used_verbatim": false,
+      "student_modification": "",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 2,
+      "date": "2026-03-12",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 3.2",
+      "purpose": "Writing the interpretation connecting failure to assumption",
+      "prompt": "Help me write a 5-7 sentence interpretation of why the distribution mismatch causes failure, connecting it to Assumption 3 and the paper's Section 4.2 on online learning.",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Provided a draft interpretation. I restructured it to flow from empirical observation to assumption connection to paper evidence (Table 4) to suggested modification.",
+      "student_verification": "Re-read Section 4.2 and Table 4 to verify the paper's own evidence for this failure mode.",
+      "code_used_verbatim": false,
+      "student_modification": "",
+      "confidence_level": 5
+    }
+  ],
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "Design a failure mode for the URL classification method in Ma et al. KDD 2009 that is connected to Assumption 3 (distributional stationarity) from Task 1.2. How can I demonstrate this failure empirically?",
+      "why_important": "This was the key creative decision \u2014 choosing a failure mode that closes the loop with Assumption 3 from Task 1.2. The distribution shift approach directly tests the stationarity assumption."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "Help me write a 5-7 sentence interpretation of why the distribution mismatch causes failure, connecting it to Assumption 3 and the paper's Section 4.2 on online learning.",
+      "why_important": "The interpretation is worth 7 marks. Connecting the empirical failure to the specific assumption and the paper's own discussion of temporal drift was essential."
+    }
+  ],
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for this task.",
+    "understanding_acknowledged": true,
+    "signature": "Harshal Jitendre Nerpagar",
+    "date": "2026-03-12"
+  }
+}

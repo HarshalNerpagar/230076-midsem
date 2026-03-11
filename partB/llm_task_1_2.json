@@ -1,0 +1,69 @@
+{
+  "student_metadata": {
+    "name": "Harshal Jitendre Nerpagar",
+    "roll_number": "230076",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "submission_date": "2026-03-12"
+  },
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-11",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 1.2",
+      "purpose": "Identifying paper-specific assumptions beyond generic ML assumptions",
+      "prompt": "What are the key assumptions specific to the method in Ma et al. KDD 2009 \u2014 not generic ML assumptions like i.i.d., but assumptions embedded in their URL feature design and classification approach?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Helped identify three assumption categories: lexical distinguishability, hosting infrastructure stability, and distributional stationarity. I refined each with specific violation scenarios from my reading of the paper.",
+      "student_verification": "Traced each assumption to specific sections: lexical features (Section 3.1), host features (Section 3.2), and temporal evaluation (Table 4). Added the McColo takedown as a concrete violation example from my own knowledge.",
+      "code_used_verbatim": false,
+      "student_modification": "",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 2,
+      "date": "2026-03-11",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 1.2",
+      "purpose": "Constructing realistic violation scenarios",
+      "prompt": "For each assumption, describe a realistic real-world scenario where the assumption would be violated and the method would fail.",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Suggested adversarial URL obfuscation for Assumption 1, but I replaced the generic example with a more specific one about attackers mimicking benign token distributions. For Assumption 2, I added the bulletproof hosting migration scenario.",
+      "student_verification": "Checked Section 6 of the paper where the authors discuss adversarial evasion and the need for online learning.",
+      "code_used_verbatim": false,
+      "student_modification": "",
+      "confidence_level": 4
+    }
+  ],
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "What are the key assumptions specific to the method in Ma et al. KDD 2009 \u2014 not generic ML assumptions like i.i.d., but assumptions embedded in their URL feature design and classification approach?",
+      "why_important": "Directly guided me to identify paper-specific assumptions rather than generic ones. The distinction between method-specific and general ML assumptions was critical for scoring well."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "For each assumption, describe a realistic real-world scenario where the assumption would be violated and the method would fail.",
+      "why_important": "Helped me construct concrete violation scenarios. I modified the suggestions to be more specific to the URL classification domain."
+    }
+  ],
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for this task.",
+    "understanding_acknowledged": true,
+    "signature": "Harshal Jitendre Nerpagar",
+    "date": "2026-03-12"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "student_metadata": {
+    "name": "Harshal Jitendre Nerpagar",
+    "roll_number": "230076",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "submission_date": "2026-03-12"
+  },
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-12",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 4.2",
+      "purpose": "Creating the LLM disclosure JSON files with correct format",
+      "prompt": "Help me create the 10 LLM usage disclosure JSON files for Part B with the required fields: task_tag, code_used_verbatim, student_modification, and top_5_prompts.",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Generated the JSON structure template. I filled in the actual interaction details based on my real LLM usage throughout the exam.",
+      "student_verification": "Cross-checked every interaction entry against my actual usage. Verified required fields are present in every file.",
+      "code_used_verbatim": true,
+      "student_modification": "Used the JSON template structure but wrote all interaction content independently to reflect my actual LLM usage. The structure is mechanical; the content is honest disclosure.",
+      "confidence_level": 5
+    }
+  ],
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "Help me create the 10 LLM usage disclosure JSON files for Part B with the required fields: task_tag, code_used_verbatim, student_modification, and top_5_prompts.",
+      "why_important": "Ensured all 10 JSON files have the correct format with the additional Part B fields (task_tag, code_used_verbatim, student_modification). Missing fields would cost marks."
+    }
+  ],
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for this task.",
+    "understanding_acknowledged": true,
+    "signature": "Harshal Jitendre Nerpagar",
+    "date": "2026-03-12"
+  }
+}

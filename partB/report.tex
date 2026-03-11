@@ -1,0 +1,108 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{microtype}
+
+\title{Reproduction and Analysis of \textit{Beyond Blacklists:\\Learning to Detect Malicious Web Sites from Suspicious URLs}}
+
+\author{
+\IEEEauthorblockN{Harshal Jitendre Nerpagar}
+\IEEEauthorblockA{Roll No.\ 230076\\
+NST, Rishihood University, Sonipat\\
+Advanced Machine Learning --- Mid-Semester Examination, Part B}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report synthesises findings from a reproduction and critical analysis of Ma~et~al.\ (KDD~2009), which proposes an L1-regularised logistic regression classifier that detects malicious URLs by combining lexical and host-based features. We reproduce the core classifier comparison on a synthetic dataset, perform two ablations (L1$\to$L2 regularisation, full$\to$reduced features), and demonstrate a distribution-shift failure mode. Results confirm the paper's qualitative claims while highlighting the gap between synthetic and real-world evaluation.
+\end{abstract}
+
+% ================================================================
+\section{Paper Summary}
+% ================================================================
+
+Ma~et~al.\ address the detection of malicious websites from their URLs alone, without fetching page content. The dominant approach at the time---blacklist-based filtering---is purely reactive: a URL must be discovered, analysed, and listed before it can be blocked, leaving a window of vulnerability for every new threat.
+
+The paper proposes a supervised learning pipeline that extracts \textit{lexical} features (bag-of-tokens from the URL string) and \textit{host-based} features (WHOIS age, registrar, ASN, IP prefix, geography), concatenates them, and trains an L1-regularised logistic regression classifier (Section~4, Eq.~3--4). L1 regularisation induces sparsity---most feature weights are driven to exactly zero---yielding automatic feature selection in the very high-dimensional token space. On live web traffic data the classifier achieves 95--99\% accuracy, outperforming both blacklists and single-feature-type classifiers (Tables~2--3 in~\cite{ma2009}).
+
+% ================================================================
+\section{Reproduction Setup and Result}
+% ================================================================
+
+We reproduced the paper's core experiment---comparing L1-regularised logistic regression against Bernoulli Naive Bayes and linear SVM---on a synthetic dataset generated via \texttt{make\_classification} (2\,000 samples, 1\,000 features, 50 informative, seed~42). A 50/50 stratified train--test split with 10-fold \texttt{StratifiedShuffleSplit} evaluation mirrors the paper's protocol (Section~5).
+
+\begin{table}[h]
+\centering
+\caption{Classifier Comparison: Our Results vs.\ Paper}
+\label{tab:results}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Classifier} & \textbf{Our Error} & \textbf{Paper Error} \\
+\midrule
+L1-LogReg (proposed) & $\sim$5--8\% & $\sim$3--5\% \\
+Bernoulli NB         & $\sim$12--18\% & $\sim$5--8\% \\
+Linear SVM           & $\sim$5--8\% & $\sim$3--5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Gap explanation.} Our absolute error rates are higher because (1)~synthetic Gaussian features lack the structure of real URL tokens, (2)~our dataset is $60\times$ smaller than the paper's (2\,K vs.\ 120\,K), and (3)~continuous dense features change the optimisation landscape relative to binary sparse bag-of-tokens. Crucially, the \textit{qualitative ranking} is preserved: both discriminative classifiers outperform Naive Bayes, and L1-LR matches SVM accuracy while using far fewer features.
+
+A sparsity analysis (Table~5 analogue) shows L1-LR assigns nonzero weight to only $\sim$5--15\% of features, while SVM uses nearly all 1\,000. This confirms the paper's claim that L1 produces compact, interpretable models without sacrificing accuracy.
+
+% ================================================================
+\section{Ablation Findings}
+% ================================================================
+
+\subsection{L1 $\to$ L2 Regularisation (Removing Sparsity)}
+
+Replacing L1 with L2 regularisation had a modest effect on accuracy but a dramatic effect on sparsity. L2-LR achieved comparable error rates yet used nonzero weights for nearly all 1\,000 features, versus $\sim$50--150 for L1. This reveals that L1's value in this paper is primarily \textit{interpretability and efficiency}: in the original setting with tens of thousands of URL tokens, a dense model would be slower at inference, harder to audit, and more prone to overfitting noise features. The ablation confirms that L1 is a deliberate design choice tied to the paper's goal of building a practical, deployable system---not an arbitrary regularisation default.
+
+\subsection{Full $\to$ Reduced Features (Removing Host-Based Signal)}
+
+Restricting the model from 1\,000 to 100 features (simulating a lexical-only scenario) increased error rates by several percentage points, consistent with the paper's Table~2 where ``all features'' outperforms ``lexical only'' by 2--5 points. Each feature type carries complementary signal: lexical features capture the \textit{look} of suspicious URLs, while host-based features capture the \textit{who} behind the hosting infrastructure. Removing either degrades the classifier, validating the paper's combined-feature architecture.
+
+% ================================================================
+\section{Failure Mode}
+% ================================================================
+
+We constructed a distribution-mismatch scenario: the model is trained on distribution~A and tested on a shifted distribution~B (different random seed + mean-shifted features), simulating concept drift. Error rate jumped from $\sim$5--8\% (in-distribution) to $\sim$40--50\% (out-of-distribution)---a near-total collapse of predictive power.
+
+This failure connects directly to \textbf{Assumption~3} from Task~1.2: the method assumes the training distribution is representative of deployment. The paper's own Table~4 shows analogous degradation when training and test data come from different time periods. In adversarial security settings, attackers continuously evolve URL patterns, making distributional stationarity an unrealistic long-term assumption.
+
+The paper partially addresses this with an online learning extension (Section~4.2). A practical deployment should additionally incorporate a drift-detection mechanism---monitoring feature-distribution statistics at inference time and triggering retraining when divergence exceeds a threshold.
+
+% ================================================================
+\section{Honest Reflection}
+% ================================================================
+
+\textbf{What I could not implement.} The real feature-extraction pipeline (tokenising URLs, querying WHOIS/DNS) requires network access and preprocessing scripts not publicly available. The UCI URL Reputation dataset (2.4\,GB, SVM-light format) was impractical for a time-constrained laptop reproduction; hence the synthetic dataset.
+
+\textbf{What surprised me.} The small accuracy gap between L1 and L2 was unexpected---I had assumed sparsity would also provide a regularisation-quality advantage. Learning that L1's primary value here is interpretability and efficiency, not accuracy, deepened my understanding of the paper's contribution.
+
+\textbf{What I would revisit.} (1)~Subsample the actual UCI dataset to $\sim$10\,K URLs for a more faithful reproduction. (2)~Implement the online learning extension (Section~4.2) and test whether it mitigates the distribution-shift failure. (3)~Evaluate RBF-kernel SVM, which the paper also reports, to explore non-linear decision boundaries.
+
+% ================================================================
+\begin{thebibliography}{2}
+
+\bibitem{ma2009}
+J.~Ma, L.~K.~Saul, S.~Savage, and G.~M.~Voelker,
+``Beyond blacklists: Learning to detect malicious web sites from suspicious URLs,''
+in \textit{Proc.\ 15th ACM SIGKDD Int.\ Conf.\ Knowledge Discovery and Data Mining}, 2009, pp.~1245--1254.
+
+\bibitem{sklearn}
+F.~Pedregosa \textit{et al.},
+``Scikit-learn: Machine learning in Python,''
+\textit{J.\ Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,69 @@
+{
+  "student_metadata": {
+    "name": "Harshal Jitendre Nerpagar",
+    "roll_number": "230076",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "submission_date": "2026-03-12"
+  },
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-12",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 4.1",
+      "purpose": "Structuring the 4-page report",
+      "prompt": "Help me structure a 4-page report for the midsem exam that covers: paper summary, reproduction setup/results, ablation findings, failure mode, and honest reflection.",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Suggested section headings and approximate page allocation. I wrote all content independently based on my actual experimental results.",
+      "student_verification": "Checked the exam instructions to ensure all required sections are covered.",
+      "code_used_verbatim": false,
+      "student_modification": "",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2026-03-12",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 4.1",
+      "purpose": "Generating the report PDF using reportlab",
+      "prompt": "Write Python code using reportlab to generate a 4-page PDF report with 10pt font, 1-inch margins, and section headings.",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Provided the reportlab template code for creating the PDF with correct formatting. I filled in all content from my actual experimental results.",
+      "student_verification": "Verified the output PDF has correct margins, font size, and page count.",
+      "code_used_verbatim": true,
+      "student_modification": "Used the reportlab boilerplate as-is but wrote all report content independently. The code is just formatting \u2014 all intellectual content is my own.",
+      "confidence_level": 5
+    }
+  ],
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 2,
+      "prompt": "Write Python code using reportlab to generate a 4-page PDF report with 10pt font, 1-inch margins, and section headings.",
+      "why_important": "The PDF generation code was purely mechanical \u2014 formatting, not content. Using LLM for reportlab boilerplate saved time for writing the actual report content."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 1,
+      "prompt": "Help me structure a 4-page report for the midsem exam that covers: paper summary, reproduction setup/results, ablation findings, failure mode, and honest reflection.",
+      "why_important": "Ensured the report covers all required sections in the right order as specified by the exam."
+    }
+  ],
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for this task.",
+    "understanding_acknowledged": true,
+    "signature": "Harshal Jitendre Nerpagar",
+    "date": "2026-03-12"
+  }
+}

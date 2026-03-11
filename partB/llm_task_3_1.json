@@ -1,0 +1,69 @@
+{
+  "student_metadata": {
+    "name": "Harshal Jitendre Nerpagar",
+    "roll_number": "230076",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "submission_date": "2026-03-12"
+  },
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-12",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 3.1 Component 1",
+      "purpose": "Choosing meaningful ablation components specific to the paper",
+      "prompt": "What are two meaningful components to ablate in Ma et al. KDD 2009 that would test the paper's specific design choices, not just generic ML knobs?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Suggested L1\u2192L2 regularization and full\u2192lexical-only features as the two ablations. I agreed these are the most meaningful because they directly test the paper's two key claims: sparsity matters (L1 vs L2) and feature combination matters (all vs lexical-only).",
+      "student_verification": "Verified in the paper: L1 regularization is explicitly discussed in Section 4 (Eq. 3-4), and the lexical vs all features comparison is in Table 2.",
+      "code_used_verbatim": false,
+      "student_modification": "",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2026-03-12",
+      "tool_name": "Claude Code",
+      "model": "Claude Opus 4.6",
+      "task_tag": "Task 3.1 Component 2",
+      "purpose": "Implementing the feature reduction ablation",
+      "prompt": "How should I implement the 'lexical-only' feature ablation on a synthetic dataset where I can't separate lexical from host-based features?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Suggested using the first N features as a proxy for the reduced feature set. I used N=100 to simulate having only lexical features (about 10% of the full set).",
+      "student_verification": "This is a reasonable approximation since the informative features are spread across all 1000 dimensions.",
+      "code_used_verbatim": false,
+      "student_modification": "",
+      "confidence_level": 4
+    }
+  ],
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "What are two meaningful components to ablate in Ma et al. KDD 2009 that would test the paper's specific design choices, not just generic ML knobs?",
+      "why_important": "The choice of WHAT to ablate is the most important decision in this task. Choosing L1 regularization and feature combination directly tests the paper's two main claims."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "How should I implement the 'lexical-only' feature ablation on a synthetic dataset where I can't separate lexical from host-based features?",
+      "why_important": "Translating a paper-specific ablation (removing host features) to a synthetic dataset required creative adaptation. Using a feature subset was the best available proxy."
+    }
+  ],
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for this task.",
+    "understanding_acknowledged": true,
+    "signature": "Harshal Jitendre Nerpagar",
+    "date": "2026-03-12"
+  }
+}

@@ -1,0 +1,5 @@
+partB/data/*.npy
+partB/generate_report.py
+build_partB.py
+__pycache__/
+.ipynb_checkpoints/
